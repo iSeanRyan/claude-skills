@@ -1,25 +1,15 @@
 # claude-skills
 
-Personal skills for [Claude Code](https://claude.com/claude-code).
+Personal skills for [Claude Code](https://claude.com/claude-code). Each skill
+lives in its own folder with a runbook README, the `SKILL.md` Claude reads,
+and any scripts and evals it needs.
 
-## Skills
+| Skill | What it does |
+|---|---|
+| [agent-standup](agent-standup/) | Surveys your live Claude Code sessions and reports what needs you, most urgent first |
 
-### agent-standup
-
-Surveys every live Claude Code session on the machine and reports what needs
-you, most urgent first. It reads session transcripts as a pure observer (never
-messages the sessions), verifies each blocker it finds (PR state, awaited Slack
-replies), then prints a three-tier report: needs you / waiting / stale.
-
-Install by copying into your skills directory:
+To install one, copy its folder into your skills directory:
 
 ```sh
-cp -R skills/agent-standup ~/.claude/skills/agent-standup
+cp -R <skill-name> ~/.claude/skills/<skill-name>
 ```
-
-Then ask Claude Code for a standup: "what did I leave running?", "what's
-waiting on me?".
-
-Requires `jq`, and `gh` for PR verification. Slack verification uses whatever
-Slack tooling the session has; without it, blocked items are reported as
-unverified rather than dropped.
