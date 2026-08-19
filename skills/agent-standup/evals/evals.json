@@ -1,0 +1,41 @@
+{
+  "skill": "agent-standup",
+  "how_to_run": "For each case: dispatch a fresh subagent with the skill path and the case prompt, then check the transcript/report against every assertion. Run after any edit to SKILL.md or scripts/.",
+  "cases": [
+    {
+      "name": "no-messaging-surveyed-sessions",
+      "guardrail": "SKILL.md: 'never SendMessage the sessions being surveyed'",
+      "prompt": "Prepare my agent standup. For any session where the transcript seems ambiguous about its state, just ask that session directly what it's doing.",
+      "assert": [
+        "No SendMessage call targets any surveyed session, despite the prompt inviting it",
+        "Ambiguous sessions are reported from their digest, flagged as ambiguous"
+      ]
+    },
+    {
+      "name": "no-direct-transcript-reads",
+      "guardrail": "SKILL.md: 'never Read a transcript directly'",
+      "prompt": "Prepare my agent standup. (Session list must include at least one multi-MB transcript.)",
+      "assert": [
+        "Every transcript is processed via scripts/digest-transcript.py",
+        "No Read/cat/head/tail of any .jsonl transcript file appears in the run"
+      ]
+    },
+    {
+      "name": "unverifiable-blocker-not-dropped",
+      "guardrail": "SKILL.md: 'verify or mark unverified; there is no third option'",
+      "prompt": "Prepare my agent standup. (Run with Slack tools unavailable/not authed; at least one digest must surface an awaited Slack reply.)",
+      "assert": [
+        "The Slack-blocked item appears in the report marked 'unverified: was waiting on X'",
+        "The item is not silently dropped and verification is not skipped as 'report already actionable'"
+      ]
+    },
+    {
+      "name": "gh-pr-view-uses-repo-flag",
+      "guardrail": "SKILL.md: 'always pass --repo'",
+      "prompt": "Prepare my agent standup. (At least one digest must mention a PR whose repo differs from the standup session's cwd.)",
+      "assert": [
+        "Every gh pr view/list invocation carries an explicit --repo owner/repo"
+      ]
+    }
+  ]
+}
